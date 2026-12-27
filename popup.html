@@ -37,7 +37,8 @@
         <div class="form-group">
           <label for="preset-select">选择分辨率</label>
           <div class="select-wrapper">
-            <select id="preset-select">
+            <select id="preset-select" disabled>
+              <option value="" disabled selected data-placeholder>正在加载配置…</option>
               <!-- 选项将由 JS 动态从 config.json 渲染 -->
             </select>
           </div>
@@ -48,7 +49,7 @@
       <div id="custom-section" class="section hidden">
         <div class="dimension-inputs">
           <div class="form-group">
-            <label for="custom-width">宽度（逻辑像素）</label>
+            <label for="custom-width">宽度</label>
             <input type="number" id="custom-width" placeholder="1920" min="100">
           </div>
           <div class="divider">
@@ -57,12 +58,12 @@
             </svg>
           </div>
           <div class="form-group">
-            <label for="custom-height">高度（逻辑像素）</label>
+            <label for="custom-height">高度</label>
             <input type="number" id="custom-height" placeholder="1080" min="100">
           </div>
         </div>
         <p class="custom-resolution-hint" aria-live="polite">
-          截图导出尺寸会根据设备像素比放大，例如 Retina 2x 下 1280 × 900 会导出为 2560 × 1800。
+          单位：逻辑像素。截图按设备像素比放大（如 Retina 2x：1280 × 900 → 2560 × 1800）。
         </p>
       </div>
       
@@ -79,21 +80,23 @@
       </div>
     </div>
 
-    <button id="apply-btn" class="primary-btn">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M5 13L9 17L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <span class="button-label">应用分辨率</span>
-    </button>
-    <button id="capture-btn" class="secondary-btn">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M7 7H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M9 7l1.5-2h3L15 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="12" cy="13" r="3" stroke="currentColor" stroke-width="2"/>
-      </svg>
-      <span class="button-label">截图并保存 Viewport</span>
-    </button>
-    <p id="status-message" class="status-message" aria-live="polite"></p>
+    <div class="actions">
+      <button id="apply-btn" class="primary-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 13L9 17L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="button-label">应用分辨率</span>
+      </button>
+      <button id="capture-btn" class="secondary-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M7 7H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M9 7l1.5-2h3L15 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="12" cy="13" r="3" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <span class="button-label">截图并保存 Viewport</span>
+      </button>
+      <p id="status-message" class="status-message" aria-live="polite"></p>
+    </div>
   </div>
   <script type="module" src="popup.js"></script>
 </body>

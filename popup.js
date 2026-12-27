@@ -101,16 +101,16 @@ document.addEventListener('DOMContentLoaded', () => {
       preset: '预置',
       custom: '自定义',
       selectResolution: '选择分辨率',
-      width: '宽度（逻辑像素）',
-      height: '高度（逻辑像素）',
-      customResolutionHint: '截图导出尺寸会根据设备像素比放大，例如 Retina 2x 下 1280 × 900 会导出为 2560 × 1800。',
+      width: '宽度',
+      height: '高度',
+      customResolutionHint: '单位：逻辑像素。截图按设备像素比放大（如 Retina 2x：1280 × 900 → 2560 × 1800）。',
       viewportTitle: '仅网页可视区域 (Viewport)',
       viewportDesc: '不包含工具栏、地址栏和书签栏',
       applyBtn: '应用分辨率',
       captureBtn: '截图并保存 Viewport',
       loadingConfig: '正在加载配置…',
-      applying: '正在调整窗口大小…',
-      capturing: '正在截取当前 Viewport…',
+      applying: '正在调整…',
+      capturing: '正在截取…',
       applySuccess: '分辨率已应用。',
       captureSuccess: '截图已开始保存。',
       captureStepError: '截图失败：',
@@ -127,16 +127,16 @@ document.addEventListener('DOMContentLoaded', () => {
       preset: 'プリセット',
       custom: 'カスタム',
       selectResolution: '解像度を選択',
-      width: '幅（論理ピクセル）',
-      height: '高さ（論理ピクセル）',
-      customResolutionHint: 'スクリーンショットの出力サイズはデバイスピクセル比に応じて拡大されます。Retina 2x では 1280 × 900 が 2560 × 1800 で出力されます。',
+      width: '幅',
+      height: '高さ',
+      customResolutionHint: '単位：論理ピクセル。出力はデバイスピクセル比に応じて拡大：Retina 2x では 1280 × 900 が 2560 × 1800 になります。',
       viewportTitle: 'ビューポートのみ',
-      viewportDesc: 'ツールバー、アドレスバー、ブックマークバーを含まない',
+      viewportDesc: 'ツールバー・アドレスバー等を除外',
       applyBtn: '解像度を適用',
       captureBtn: 'ビューポートを保存',
       loadingConfig: '設定を読み込み中…',
-      applying: 'ウィンドウサイズを調整中…',
-      capturing: '現在のビューポートをキャプチャ中…',
+      applying: '調整中…',
+      capturing: 'キャプチャ中…',
       applySuccess: '解像度を適用しました。',
       captureSuccess: 'スクリーンショットの保存を開始しました。',
       captureStepError: 'キャプチャ失敗: ',
@@ -153,16 +153,16 @@ document.addEventListener('DOMContentLoaded', () => {
       preset: 'Preset',
       custom: 'Custom',
       selectResolution: 'Select Resolution',
-      width: 'Width (logical pixels)',
-      height: 'Height (logical pixels)',
-      customResolutionHint: 'Screenshot output is scaled by the device pixel ratio; on Retina 2x, 1280 × 900 exports as 2560 × 1800.',
+      width: 'Width',
+      height: 'Height',
+      customResolutionHint: 'Units: logical pixels. Screenshots scale with the device pixel ratio; on Retina 2x, 1280 × 900 becomes 2560 × 1800.',
       viewportTitle: 'Viewport Only',
-      viewportDesc: 'Excludes toolbar, address bar, and bookmarks bar',
+      viewportDesc: 'Excludes toolbars and bookmarks',
       applyBtn: 'Apply Resolution',
       captureBtn: 'Capture Viewport',
       loadingConfig: 'Loading configuration...',
-      applying: 'Resizing browser window...',
-      capturing: 'Capturing current viewport...',
+      applying: 'Resizing...',
+      capturing: 'Capturing...',
       applySuccess: 'Resolution applied.',
       captureSuccess: 'Download started.',
       captureStepError: 'Capture failed: ',
@@ -232,6 +232,11 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelector('.setting-desc').textContent = t.viewportDesc;
     setButtonState(t.applyBtn, applyBtn.disabled);
     setCaptureButtonState(t.captureBtn, captureBtn.disabled);
+
+    const loadingOption = presetSelect.querySelector('option[data-placeholder]');
+    if (loadingOption) {
+      loadingOption.textContent = t.loadingConfig;
+    }
   };
 
   const renderPresets = (config, savedState = null) => {
@@ -272,6 +277,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     presetSection.classList.toggle('hidden', state.mode !== 'preset');
     customSection.classList.toggle('hidden', state.mode !== 'custom');
+    presetSelect.disabled = false;
   };
 
   const loadConfig = () => {
@@ -296,7 +302,7 @@ document.addEventListener('DOMContentLoaded', () => {
           isConfigLoaded = true;
           setButtonState(t.applyBtn, false);
           setCaptureButtonState(t.captureBtn, false);
-          setStatus(usedFallback ? t.loadError : '');
+          setStatus(usedFallback ? t.loadError : '', usedFallback ? 'error' : '');
         });
       })
       .catch(error => {
@@ -383,6 +389,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     setButtonState(t.applying, true);
+    viewportOnlyCheckbox.disabled = true;
     setStatus(t.applying);
 
     try {
@@ -420,11 +427,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const restrictedPageError =
         error?.message?.includes('Cannot access') ||
         error?.message?.includes('Missing host permission') ||
+        error?.message?.includes('gallery cannot be scripted') ||
         error?.message?.includes('Frame with ID 0 was removed') ||
-        error?.message?.includes('No tab with id');
+        error?.message?.includes('No tab with id') ||
+        error?.message?.includes('Viewport measurement failed');
 
       setStatus(restrictedPageError ? t.viewportError : t.resizeError, 'error');
     } finally {
+      viewportOnlyCheckbox.disabled = false;
       setButtonState(t.applyBtn, false);
     }
   };

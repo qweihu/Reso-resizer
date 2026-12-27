@@ -21,6 +21,7 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   background-color: var(--bg-color);
   color: var(--text-main);
+  line-height: 1.4;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -28,7 +29,7 @@ body {
   padding: 20px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
 }
 
 /* Header */
@@ -54,6 +55,7 @@ h3 {
   margin: 0;
   font-size: 16px;
   font-weight: 600;
+  line-height: 24px;
   color: var(--text-main);
   letter-spacing: -0.01em;
 }
@@ -93,6 +95,7 @@ h3 {
   padding: 6px 12px;
   font-size: 13px;
   font-weight: 500;
+  line-height: 18px;
   color: var(--text-muted);
   border-radius: 6px;
   transition: all 0.2s ease;
@@ -110,10 +113,6 @@ h3 {
 }
 
 /* Content Area */
-.content-area {
-  min-height: 70px;
-}
-
 .section {
   display: flex;
   flex-direction: column;
@@ -139,6 +138,7 @@ h3 {
 .form-group label {
   font-size: 12px;
   font-weight: 500;
+  line-height: 16px;
   color: var(--text-muted);
 }
 
@@ -163,9 +163,11 @@ h3 {
 
 select, input[type="number"] {
   width: 100%;
-  padding: 10px 12px;
+  height: 40px;
+  padding: 0 12px;
   font-family: inherit;
   font-size: 14px;
+  line-height: 20px;
   color: var(--text-main);
   background-color: var(--card-bg);
   border: 1px solid var(--border-color);
@@ -174,6 +176,12 @@ select, input[type="number"] {
   appearance: none;
   -webkit-appearance: none;
   transition: all 0.2s ease;
+}
+
+select:disabled {
+  background-color: var(--bg-color);
+  color: var(--text-muted);
+  cursor: default;
 }
 
 select:focus, input[type="number"]:focus {
@@ -191,7 +199,7 @@ input[type="number"]::-webkit-outer-spin-button {
 /* Dimension Inputs Layout */
 .dimension-inputs {
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: 12px;
 }
 
@@ -199,13 +207,14 @@ input[type="number"]::-webkit-outer-spin-button {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-bottom: 12px;
+  align-self: flex-end;
+  height: 40px;
 }
 
 .custom-resolution-hint {
   margin: 8px 0 0;
-  font-size: 11px;
-  line-height: 1.45;
+  font-size: 12px;
+  line-height: 16px;
   color: var(--text-muted);
 }
 
@@ -236,6 +245,10 @@ input[type="number"]::-webkit-outer-spin-button {
   height: 100%;
   margin: 0;
   cursor: pointer;
+}
+
+.toggle-switch input:disabled {
+  cursor: not-allowed;
 }
 
 .slider {
@@ -276,39 +289,72 @@ input:checked + .slider:before {
   transform: translateX(16px);
 }
 
+.toggle-switch input:disabled + .slider {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .setting-text {
   display: flex;
   flex-direction: column;
+  flex: 1;
+  min-width: 0;
 }
 
 .setting-title {
   font-size: 13px;
   font-weight: 500;
+  line-height: 18px;
   color: var(--text-main);
 }
 
 .setting-desc {
   font-size: 11px;
+  line-height: 16px;
   color: var(--text-muted);
   margin-top: 2px;
 }
 
-/* Primary Button */
-.primary-btn {
+/* Actions */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.primary-btn,
+.secondary-btn {
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   width: 100%;
-  padding: 12px;
-  background-color: var(--primary-color);
-  color: white;
-  border: none;
+  height: 44px;
+  padding: 0 16px;
   border-radius: var(--radius-md);
   font-family: inherit;
   font-size: 14px;
   font-weight: 500;
+  line-height: 20px;
   cursor: pointer;
+}
+
+.primary-btn svg,
+.secondary-btn svg {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+
+.button-label {
+  white-space: nowrap;
+}
+
+.primary-btn {
+  background-color: var(--primary-color);
+  color: white;
+  border: 1px solid transparent;
   transition: background-color 0.2s ease, transform 0.1s ease;
   box-shadow: var(--shadow-sm);
 }
@@ -322,20 +368,9 @@ input:checked + .slider:before {
 }
 
 .secondary-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  padding: 12px;
   background-color: var(--card-bg);
   color: var(--text-main);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
 }
 
@@ -364,11 +399,15 @@ input:checked + .slider:before {
 }
 
 .status-message {
-  min-height: 16px;
-  margin: -8px 0 0;
+  margin: 2px 0 0;
   font-size: 12px;
-  line-height: 1.4;
+  line-height: 16px;
   color: var(--text-muted);
+  text-wrap: pretty;
+}
+
+.status-message:empty {
+  display: none;
 }
 
 .status-message.is-error {
