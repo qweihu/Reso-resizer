@@ -8,7 +8,7 @@
 
 还在为截图尺寸不统一而发愁吗？这是给强迫症产品经理和开发者准备的 Chrome 插件。
 
-Reso-resizer（レゾリサイズ）是一个极简的浏览器窗口尺寸调整工具，可以一键把浏览器窗口改成精确分辨率，用来统一截图规范或模拟不同设备显示效果。当前版本：`v1.0.5`。
+Reso-resizer（レゾリサイズ）是一个极简的浏览器窗口尺寸调整工具，可以一键把浏览器窗口改成精确分辨率，用来统一截图规范或模拟不同设备显示效果。当前版本：`v1.0.6`。
 
 ### 功能特点
 
@@ -60,6 +60,14 @@ Reso-resizer（レゾリサイズ）是一个极简的浏览器窗口尺寸调�
 
 自定义模式中的宽度和高度会持久化保存；关闭浏览器后再次打开扩展，仍会恢复上次输入的数值。Viewport 开关状态也会一并恢复。
 
+### 隐私政策
+
+Reso-resizer 仅在本地保存设置，不会上传或共享任何数据。详见 [`PRIVACY.md`](./PRIVACY.md)。
+
+### 商店截图
+
+`screenshot/` 目录提供三张 1280 × 800 的 Chrome Web Store 截图：`zh-main.png`、`en-main.png`、`ja-main.png`。
+
 ### 开源协议
 
 MIT License，详见 [`LICENSE`](./LICENSE)。
@@ -72,7 +80,7 @@ MIT License，详见 [`LICENSE`](./LICENSE)。
 
 Tired of inconsistent screenshot sizes? A blessing for perfectionist product managers and developers.
 
-Reso-resizer (レゾリサイズ) is a minimalist Chrome extension for precise browser resizing. With one click, you can resize your browser window to an exact logical resolution for standardized screenshots or device display simulation. Current version: `v1.0.5`.
+Reso-resizer (レゾリサイズ) is a minimalist Chrome extension for precise browser resizing. With one click, you can resize your browser window to an exact logical resolution for standardized screenshots or device display simulation. Current version: `v1.0.6`.
 
 ### Features
 
@@ -123,6 +131,14 @@ All configuration is stored in `config.json`.
 - Set `language` to `auto` to choose the UI language from `navigator.language`.
 
 Custom width, height, mode, preset, and Viewport settings are persisted locally and restored when the extension is reopened, even after the browser is closed.
+
+### Privacy
+
+Reso-resizer stores settings locally and never uploads or shares data. See [`PRIVACY.md`](./PRIVACY.md).
+
+### Store screenshots
+
+`screenshot/` contains three 1280 × 800 Chrome Web Store screenshots: `zh-main.png`, `en-main.png`, and `ja-main.png`.
 
 ### License
 
