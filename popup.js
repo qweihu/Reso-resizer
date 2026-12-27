@@ -1,21 +1,24 @@
 import {
+  DEFAULTS,
   SAFE_FALLBACK_CONFIG,
+  isRestrictedPageError,
   normalizeConfig,
   normalizeState,
   parseResolution,
   resizeWindow,
   runCapture
 } from './popup-core.mjs';
+import { getBrowserLang, getMessages, resolveLanguage } from './i18n.mjs';
 
 // ==================== Storage Manager ====================
 const STORAGE_KEY = 'userState';
 
 const getDefaultState = () => ({
-  mode: 'preset',
+  mode: DEFAULTS.mode,
   presetResolution: null,
-  customWidth: '1920',
-  customHeight: '1080',
-  viewportOnly: false
+  customWidth: DEFAULTS.customWidth,
+  customHeight: DEFAULTS.customHeight,
+  viewportOnly: DEFAULTS.viewportOnly
 });
 
 const saveUserState = (state) => {
@@ -88,114 +91,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const statusMessage = document.getElementById('status-message');
   const html = document.documentElement;
 
-  const getBrowserLang = () => {
-    const lang = navigator.language || navigator.userLanguage || 'en';
-    if (lang.startsWith('zh')) return 'zh';
-    if (lang.startsWith('ja')) return 'ja';
-    return 'en';
-  };
-
-  const i18n = {
-    zh: {
-      appTitle: 'Reso-resizer',
-      preset: '预置',
-      custom: '自定义',
-      selectResolution: '选择分辨率',
-      width: '宽度',
-      height: '高度',
-      customResolutionHint: '单位：逻辑像素。截图按设备像素比放大（如 Retina 2x：1280 × 900 → 2560 × 1800）。',
-      viewportTitle: '仅网页可视区域 (Viewport)',
-      viewportDesc: '不包含工具栏、地址栏和书签栏',
-      applyBtn: '应用分辨率',
-      captureBtn: '截图并保存 Viewport',
-      loadingConfig: '正在加载配置…',
-      applying: '正在调整…',
-      capturing: '正在截取…',
-      applySuccess: '分辨率已应用。',
-      captureSuccess: '截图已开始保存。',
-      captureStepError: '截图失败：',
-      saveStepError: '保存失败：',
-      invalidInput: '请输入有效的宽度和高度（最小限制为 100 个逻辑像素）。',
-      invalidPreset: '当前预置分辨率无效，请重新选择。',
-      viewportError: '无法访问当前页面进行精准计算。请在普通网页中使用，Chrome 内部页面和扩展页不受支持。',
-      resizeError: '调整窗口大小失败。请确认当前窗口不是最小化、全屏或受系统限制状态。',
-      captureError: '截图或保存失败。请确认当前标签页可见，并允许系统弹出保存对话框。',
-      loadError: '配置文件不可用，已自动切换为内置安全预设。'
-    },
-    ja: {
-      appTitle: 'レゾリサイズ',
-      preset: 'プリセット',
-      custom: 'カスタム',
-      selectResolution: '解像度を選択',
-      width: '幅',
-      height: '高さ',
-      customResolutionHint: '単位：論理ピクセル。出力はデバイスピクセル比に応じて拡大：Retina 2x では 1280 × 900 が 2560 × 1800 になります。',
-      viewportTitle: 'ビューポートのみ',
-      viewportDesc: 'ツールバー・アドレスバー等を除外',
-      applyBtn: '解像度を適用',
-      captureBtn: 'ビューポートを保存',
-      loadingConfig: '設定を読み込み中…',
-      applying: '調整中…',
-      capturing: 'キャプチャ中…',
-      applySuccess: '解像度を適用しました。',
-      captureSuccess: 'スクリーンショットの保存を開始しました。',
-      captureStepError: 'キャプチャ失敗: ',
-      saveStepError: '保存失敗: ',
-      invalidInput: '有効な幅と高さを入力してください（最小100論理ピクセル）。',
-      invalidPreset: '現在のプリセット解像度が無効です。選び直してください。',
-      viewportError: '現在のページにアクセスできないため、正確な計算ができません。通常のウェブページでお試しください。',
-      resizeError: 'ウィンドウサイズの変更に失敗しました。最小化、全画面、またはOS制限の状態をご確認ください。',
-      captureError: 'キャプチャまたは保存に失敗しました。現在のタブが表示中で、保存ダイアログが許可されているか確認してください。',
-      loadError: '設定ファイルを読み込めなかったため、内蔵の安全なプリセットに切り替えました。'
-    },
-    en: {
-      appTitle: 'Reso-resizer',
-      preset: 'Preset',
-      custom: 'Custom',
-      selectResolution: 'Select Resolution',
-      width: 'Width',
-      height: 'Height',
-      customResolutionHint: 'Units: logical pixels. Screenshots scale with the device pixel ratio; on Retina 2x, 1280 × 900 becomes 2560 × 1800.',
-      viewportTitle: 'Viewport Only',
-      viewportDesc: 'Excludes toolbars and bookmarks',
-      applyBtn: 'Apply Resolution',
-      captureBtn: 'Capture Viewport',
-      loadingConfig: 'Loading configuration...',
-      applying: 'Resizing...',
-      capturing: 'Capturing...',
-      applySuccess: 'Resolution applied.',
-      captureSuccess: 'Download started.',
-      captureStepError: 'Capture failed: ',
-      saveStepError: 'Save failed: ',
-      invalidInput: 'Please enter valid width and height (minimum 100 logical pixels).',
-      invalidPreset: 'The selected preset is invalid. Please choose another one.',
-      viewportError: 'Cannot access the current page for precise calculation. Use this on a regular webpage, not on Chrome internal or extension pages.',
-      resizeError: 'Failed to resize the browser window. Make sure the window is not minimized, fullscreen, or blocked by system restrictions.',
-      captureError: 'Failed to capture or save the screenshot. Make sure the active tab is visible and the save dialog is allowed.',
-      loadError: 'The config file could not be loaded, so the extension switched to safe built-in presets.'
-    }
-  };
-
   let currentLang = getBrowserLang();
-  let t = i18n[currentLang];
+  let t = getMessages(currentLang);
   let isConfigLoaded = false;
 
-  const resolveLanguage = (configLanguage) => {
-    if (configLanguage === 'zh' || configLanguage === 'ja' || configLanguage === 'en') {
-      return configLanguage;
-    }
-
-    return getBrowserLang();
-  };
-
-  const setButtonState = (label, disabled) => {
-    applyBtn.disabled = disabled;
-    applyBtn.querySelector('.button-label').textContent = label;
-  };
-
-  const setCaptureButtonState = (label, disabled) => {
-    captureBtn.disabled = disabled;
-    captureBtn.querySelector('.button-label').textContent = label;
+  const setButtonState = (button, label, disabled) => {
+    button.disabled = disabled;
+    button.querySelector('.button-label').textContent = label;
   };
 
   const setStatus = (message, tone = '') => {
@@ -217,26 +119,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const applyLanguage = (lang) => {
     currentLang = resolveLanguage(lang);
-    t = i18n[currentLang];
+    t = getMessages(currentLang);
     html.lang = currentLang;
 
     document.title = t.appTitle;
-    document.querySelector('.header h3').textContent = t.appTitle;
-    document.querySelectorAll('.tab-text')[0].textContent = t.preset;
-    document.querySelectorAll('.tab-text')[1].textContent = t.custom;
-    document.querySelector('label[for="preset-select"]').textContent = t.selectResolution;
-    document.querySelector('label[for="custom-width"]').textContent = t.width;
-    document.querySelector('label[for="custom-height"]').textContent = t.height;
-    document.querySelector('.custom-resolution-hint').textContent = t.customResolutionHint;
-    document.querySelector('.setting-title').textContent = t.viewportTitle;
-    document.querySelector('.setting-desc').textContent = t.viewportDesc;
-    setButtonState(t.applyBtn, applyBtn.disabled);
-    setCaptureButtonState(t.captureBtn, captureBtn.disabled);
+    document.querySelectorAll('[data-i18n]').forEach((element) => {
+      const text = t[element.dataset.i18n];
+      if (typeof text === 'string') {
+        element.textContent = text;
+      }
+    });
+    setButtonState(applyBtn, t.applyBtn, applyBtn.disabled);
+    setButtonState(captureBtn, t.captureBtn, captureBtn.disabled);
+  };
 
-    const loadingOption = presetSelect.querySelector('option[data-placeholder]');
-    if (loadingOption) {
-      loadingOption.textContent = t.loadingConfig;
-    }
+  const setMode = (mode) => {
+    const nextMode = mode === 'custom' ? 'custom' : 'preset';
+    modeRadios.forEach((radio) => {
+      radio.checked = radio.value === nextMode;
+    });
+    presetSection.classList.toggle('hidden', nextMode !== 'preset');
+    customSection.classList.toggle('hidden', nextMode !== 'custom');
   };
 
   const renderPresets = (config, savedState = null) => {
@@ -272,16 +175,12 @@ document.addEventListener('DOMContentLoaded', () => {
       ? state.viewportOnly
       : Boolean(config.defaultViewportOnly);
 
-    modeRadios.forEach((radio) => {
-      radio.checked = radio.value === state.mode;
-    });
-    presetSection.classList.toggle('hidden', state.mode !== 'preset');
-    customSection.classList.toggle('hidden', state.mode !== 'custom');
+    setMode(state.mode);
     presetSelect.disabled = false;
   };
 
   const loadConfig = () => {
-    setButtonState(t.loadingConfig, true);
+    setButtonState(applyBtn, t.loadingConfig, true);
     setStatus(t.loadingConfig);
 
     fetch(chrome.runtime.getURL('config.json'))
@@ -300,8 +199,8 @@ document.addEventListener('DOMContentLoaded', () => {
           renderPresets(config, savedState);
           
           isConfigLoaded = true;
-          setButtonState(t.applyBtn, false);
-          setCaptureButtonState(t.captureBtn, false);
+          setButtonState(applyBtn, t.applyBtn, false);
+          setButtonState(captureBtn, t.captureBtn, false);
           setStatus(usedFallback ? t.loadError : '', usedFallback ? 'error' : '');
         });
       })
@@ -314,29 +213,23 @@ document.addEventListener('DOMContentLoaded', () => {
           renderPresets(SAFE_FALLBACK_CONFIG, savedState);
           
           isConfigLoaded = true;
-          setButtonState(t.applyBtn, false);
-          setCaptureButtonState(t.captureBtn, false);
+          setButtonState(applyBtn, t.applyBtn, false);
+          setButtonState(captureBtn, t.captureBtn, false);
           setStatus(t.loadError, 'error');
         });
       });
   };
 
   applyLanguage(SAFE_FALLBACK_CONFIG.language);
-  setButtonState(t.applyBtn, true);
-  setCaptureButtonState(t.captureBtn, true);
+  setButtonState(applyBtn, t.applyBtn, true);
+  setButtonState(captureBtn, t.captureBtn, true);
 
   loadConfig();
 
   // 模式切换事件
   modeRadios.forEach((radio) => {
     radio.addEventListener('change', (event) => {
-      if (event.target.value === 'preset') {
-        presetSection.classList.remove('hidden');
-        customSection.classList.add('hidden');
-      } else {
-        presetSection.classList.add('hidden');
-        customSection.classList.remove('hidden');
-      }
+      setMode(event.target.value);
 
       if (isConfigLoaded) {
         setStatus('');
@@ -388,7 +281,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    setButtonState(t.applying, true);
+    setButtonState(applyBtn, t.applying, true);
     viewportOnlyCheckbox.disabled = true;
     setStatus(t.applying);
 
@@ -424,18 +317,10 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (error) {
       console.error('Resize failed:', error);
 
-      const restrictedPageError =
-        error?.message?.includes('Cannot access') ||
-        error?.message?.includes('Missing host permission') ||
-        error?.message?.includes('gallery cannot be scripted') ||
-        error?.message?.includes('Frame with ID 0 was removed') ||
-        error?.message?.includes('No tab with id') ||
-        error?.message?.includes('Viewport measurement failed');
-
-      setStatus(restrictedPageError ? t.viewportError : t.resizeError, 'error');
+      setStatus(isRestrictedPageError(error) ? t.viewportError : t.resizeError, 'error');
     } finally {
       viewportOnlyCheckbox.disabled = false;
-      setButtonState(t.applyBtn, false);
+      setButtonState(applyBtn, t.applyBtn, false);
     }
   };
 
@@ -454,7 +339,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    setCaptureButtonState(t.capturing, true);
+    setButtonState(captureBtn, t.capturing, true);
     setStatus(t.capturing);
 
     try {
@@ -494,7 +379,7 @@ document.addEventListener('DOMContentLoaded', () => {
       console.error('Capture failed:', error);
       setStatus(error?.message || t.captureError, 'error');
     } finally {
-      setCaptureButtonState(t.captureBtn, false);
+      setButtonState(captureBtn, t.captureBtn, false);
     }
   });
 });

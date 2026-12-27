@@ -1,12 +1,18 @@
 :root {
   --primary-color: #4F46E5;
   --primary-hover: #4338CA;
+  --primary-soft: #EEF2FF;
   --bg-color: #F9FAFB;
+  --bg-muted: #F3F4F6;
   --card-bg: #FFFFFF;
   --text-main: #111827;
   --text-muted: #6B7280;
+  --text-disabled: #9CA3AF;
   --border-color: #E5E7EB;
+  --border-strong: #D1D5DB;
   --border-focus: #A5B4FC;
+  --status-error: #B91C1C;
+  --status-success: #047857;
   --ring-focus: rgba(79, 70, 229, 0.2);
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
@@ -47,7 +53,7 @@ body {
   justify-content: center;
   width: 32px;
   height: 32px;
-  background-color: #EEF2FF;
+  background-color: var(--primary-soft);
   border-radius: var(--radius-md);
 }
 
@@ -63,7 +69,7 @@ h3 {
 /* Tabs */
 .tabs {
   display: flex;
-  background-color: #F3F4F6;
+  background-color: var(--bg-muted);
   padding: 4px;
   border-radius: var(--radius-md);
   position: relative;
@@ -98,7 +104,7 @@ h3 {
   line-height: 18px;
   color: var(--text-muted);
   border-radius: 6px;
-  transition: all 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .tab-label input:checked + .tab-text {
@@ -175,7 +181,7 @@ select, input[type="number"] {
   box-sizing: border-box;
   appearance: none;
   -webkit-appearance: none;
-  transition: all 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
 select:disabled {
@@ -258,8 +264,8 @@ input[type="number"]::-webkit-outer-spin-button {
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: #D1D5DB;
-  transition: .3s;
+  background-color: var(--border-strong);
+  transition: background-color 0.2s ease, opacity 0.2s ease;
   border-radius: 20px;
 }
 
@@ -271,7 +277,7 @@ input[type="number"]::-webkit-outer-spin-button {
   left: 2px;
   bottom: 2px;
   background-color: white;
-  transition: .3s;
+  transition: transform 0.2s ease;
   border-radius: 50%;
   box-shadow: var(--shadow-sm);
 }
@@ -375,8 +381,8 @@ input:checked + .slider:before {
 }
 
 .secondary-btn:hover {
-  background-color: #F3F4F6;
-  border-color: #D1D5DB;
+  background-color: var(--bg-muted);
+  border-color: var(--border-strong);
 }
 
 .secondary-btn:active {
@@ -384,16 +390,16 @@ input:checked + .slider:before {
 }
 
 .primary-btn:disabled {
-  background-color: #9CA3AF;
+  background-color: var(--text-disabled);
   cursor: not-allowed;
   box-shadow: none;
   transform: none;
 }
 
 .secondary-btn:disabled {
-  color: #9CA3AF;
-  border-color: #E5E7EB;
-  background-color: #F9FAFB;
+  color: var(--text-disabled);
+  border-color: var(--border-color);
+  background-color: var(--bg-color);
   cursor: not-allowed;
   transform: none;
 }
@@ -411,9 +417,9 @@ input:checked + .slider:before {
 }
 
 .status-message.is-error {
-  color: #B91C1C;
+  color: var(--status-error);
 }
 
 .status-message.is-success {
-  color: #047857;
+  color: var(--status-success);
 }

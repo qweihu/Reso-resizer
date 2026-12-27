@@ -17,17 +17,17 @@
           <circle cx="10" cy="6.5" r="1" fill="#4F46E5"/>
         </svg>
       </div>
-      <h3>Reso-resizer</h3>
+      <h3 data-i18n="appTitle">Reso-resizer</h3>
     </div>
     
     <div class="tabs">
       <label class="tab-label">
         <input type="radio" name="mode" value="preset" checked>
-        <span class="tab-text">预置</span>
+        <span class="tab-text" data-i18n="preset">预置</span>
       </label>
       <label class="tab-label">
         <input type="radio" name="mode" value="custom">
-        <span class="tab-text">自定义</span>
+        <span class="tab-text" data-i18n="custom">自定义</span>
       </label>
     </div>
 
@@ -35,10 +35,10 @@
       <!-- 预置分辨率部分 -->
       <div id="preset-section" class="section">
         <div class="form-group">
-          <label for="preset-select">选择分辨率</label>
+          <label for="preset-select" data-i18n="selectResolution">选择分辨率</label>
           <div class="select-wrapper">
             <select id="preset-select" disabled>
-              <option value="" disabled selected data-placeholder>正在加载配置…</option>
+              <option value="" disabled selected data-placeholder data-i18n="loadingConfig">正在加载配置…</option>
               <!-- 选项将由 JS 动态从 config.json 渲染 -->
             </select>
           </div>
@@ -49,7 +49,7 @@
       <div id="custom-section" class="section hidden">
         <div class="dimension-inputs">
           <div class="form-group">
-            <label for="custom-width">宽度</label>
+            <label for="custom-width" data-i18n="width">宽度</label>
             <input type="number" id="custom-width" placeholder="1920" min="100">
           </div>
           <div class="divider">
@@ -58,11 +58,11 @@
             </svg>
           </div>
           <div class="form-group">
-            <label for="custom-height">高度</label>
+            <label for="custom-height" data-i18n="height">高度</label>
             <input type="number" id="custom-height" placeholder="1080" min="100">
           </div>
         </div>
-        <p class="custom-resolution-hint" aria-live="polite">
+        <p class="custom-resolution-hint" aria-live="polite" data-i18n="customResolutionHint">
           单位：逻辑像素。截图按设备像素比放大（如 Retina 2x：1280 × 900 → 2560 × 1800）。
         </p>
       </div>
@@ -74,8 +74,8 @@
           <span class="slider"></span>
         </label>
         <div class="setting-text">
-          <span class="setting-title">仅网页可视区域 (Viewport)</span>
-          <span class="setting-desc">不包含工具栏、地址栏和书签栏</span>
+          <span class="setting-title" data-i18n="viewportTitle">仅网页可视区域 (Viewport)</span>
+          <span class="setting-desc" data-i18n="viewportDesc">不包含工具栏、地址栏和书签栏</span>
         </div>
       </div>
     </div>
@@ -85,7 +85,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M5 13L9 17L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <span class="button-label">应用分辨率</span>
+        <span class="button-label" data-i18n="applyBtn">应用分辨率</span>
       </button>
       <button id="capture-btn" class="secondary-btn">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -93,7 +93,7 @@
           <path d="M9 7l1.5-2h3L15 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           <circle cx="12" cy="13" r="3" stroke="currentColor" stroke-width="2"/>
         </svg>
-        <span class="button-label">截图并保存 Viewport</span>
+        <span class="button-label" data-i18n="captureBtn">截图并保存 Viewport</span>
       </button>
       <p id="status-message" class="status-message" aria-live="polite"></p>
     </div>

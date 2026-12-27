@@ -1,16 +1,25 @@
+import { SUPPORTED_LANGUAGES, UI_LANGUAGES } from './i18n.mjs';
+
 const MIN_DIMENSION = 100;
-const SUPPORTED_LANGUAGES = new Set(['auto', 'zh', 'ja', 'en']);
-const UI_LANGUAGES = ['zh', 'ja', 'en'];
+
+export const DEFAULTS = Object.freeze({
+  mode: 'preset',
+  presetResolution: '1440x900',
+  customWidth: '1920',
+  customHeight: '1080',
+  viewportOnly: false,
+  language: 'auto'
+});
 
 export const SAFE_FALLBACK_CONFIG = {
-  language: 'auto',
-  defaultResolution: '1440x900',
-  defaultViewportOnly: false,
+  language: DEFAULTS.language,
+  defaultResolution: DEFAULTS.presetResolution,
+  defaultViewportOnly: DEFAULTS.viewportOnly,
   presets: [
     {
       group: { zh: '常用', ja: 'よく使う', en: 'Common' },
       options: [
-        { value: '1440x900', label: { zh: '1440 × 900', ja: '1440 × 900', en: '1440 × 900' } },
+        { value: DEFAULTS.presetResolution, label: { zh: '1440 × 900', ja: '1440 × 900', en: '1440 × 900' } },
         { value: '1920x1080', label: { zh: '1920 × 1080', ja: '1920 × 1080', en: '1920 × 1080' } },
         { value: '1366x768', label: { zh: '1366 × 768', ja: '1366 × 768', en: '1366 × 768' } }
       ]
@@ -18,37 +27,50 @@ export const SAFE_FALLBACK_CONFIG = {
   ]
 };
 
+const RESTRICTED_PAGE_ERROR_MARKERS = [
+  'Cannot access',
+  'Missing host permission',
+  'gallery cannot be scripted',
+  'Frame with ID 0 was removed',
+  'No tab with id',
+  'Viewport measurement failed'
+];
+
+export const isRestrictedPageError = (error) => {
+  const message = typeof error?.message === 'string' ? error.message : '';
+  return RESTRICTED_PAGE_ERROR_MARKERS.some((marker) => message.includes(marker));
+};
+
+const parseDimension = (value) => {
+  if (typeof value !== 'string' || !/^\d+$/.test(value)) return null;
+
+  const parsed = Number(value);
+  return Number.isSafeInteger(parsed) && parsed >= MIN_DIMENSION ? parsed : null;
+};
+
 export const parseResolution = (value) => {
   if (typeof value !== 'string') return null;
   const match = value.match(/^(\d+)x(\d+)$/);
   if (!match) return null;
 
-  const width = Number.parseInt(match[1], 10);
-  const height = Number.parseInt(match[2], 10);
-
-  if (
-    !Number.isSafeInteger(width) ||
-    !Number.isSafeInteger(height) ||
-    width < MIN_DIMENSION ||
-    height < MIN_DIMENSION
-  ) {
-    return null;
-  }
+  const width = parseDimension(match[1]);
+  const height = parseDimension(match[2]);
+  if (width === null || height === null) return null;
 
   return { width, height };
 };
 
 const normalizeDimension = (value, fallback) => {
   const normalized = typeof value === 'number' ? String(value) : value;
-  if (typeof normalized !== 'string') return fallback;
+  if (typeof normalized !== 'string' || parseDimension(normalized) === null) return fallback;
 
-  return parseResolution(`${normalized}x${MIN_DIMENSION}`) ? normalized : fallback;
+  return normalized;
 };
 
 export const normalizeState = (
   rawState,
   presetValues = [],
-  configuredDefaultPreset = '1440x900'
+  configuredDefaultPreset = DEFAULTS.presetResolution
 ) => {
   const state = rawState && typeof rawState === 'object' ? rawState : {};
   const validPresets = Array.isArray(presetValues)
@@ -56,15 +78,15 @@ export const normalizeState = (
     : [];
   const defaultPreset = validPresets.includes(configuredDefaultPreset)
     ? configuredDefaultPreset
-    : validPresets[0] || '1440x900';
+    : validPresets[0] || DEFAULTS.presetResolution;
 
   return {
-    mode: state.mode === 'custom' ? 'custom' : 'preset',
+    mode: state.mode === 'custom' ? 'custom' : DEFAULTS.mode,
     presetResolution: validPresets.includes(state.presetResolution)
       ? state.presetResolution
       : defaultPreset,
-    customWidth: normalizeDimension(state.customWidth, '1920'),
-    customHeight: normalizeDimension(state.customHeight, '1080'),
+    customWidth: normalizeDimension(state.customWidth, DEFAULTS.customWidth),
+    customHeight: normalizeDimension(state.customHeight, DEFAULTS.customHeight),
     viewportOnly: state.viewportOnly === true
   };
 };
