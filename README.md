@@ -60,6 +60,21 @@ Reso-resizer（レゾリサイズ）是一个极简的浏览器窗口尺寸调�
 
 自定义模式中的宽度和高度会持久化保存；关闭浏览器后再次打开扩展，仍会恢复上次输入的数值。Viewport 开关状态也会一并恢复。
 
+### 项目结构与开发测试
+
+- `popup.html` / `popup.css` / `popup.js`：弹窗界面、样式与交互逻辑。
+- `i18n.mjs`：中文 / 日文 / 英文界面文案与语言解析。
+- `popup-core.mjs`：可独立测试的纯逻辑（分辨率解析、状态与配置校验、窗口尺寸计算、截图流程）。
+- `config.json`：预置分辨率与默认配置；`test/` 为 Node 内置测试。
+
+无需安装任何 npm 依赖，使用 Node 内置测试运行器执行逻辑测试：
+
+```sh
+node --test test/*.test.mjs
+```
+
+也可以运行 `npm test`（`package.json` 仅包含该测试脚本）。
+
 ### 隐私政策
 
 Reso-resizer 仅在本地保存设置，不会上传或共享任何数据。详见 [`PRIVACY.md`](./PRIVACY.md)。
@@ -131,6 +146,21 @@ All configuration is stored in `config.json`.
 - Set `language` to `auto` to choose the UI language from `navigator.language`.
 
 Custom width, height, mode, preset, and Viewport settings are persisted locally and restored when the extension is reopened, even after the browser is closed.
+
+### Project Structure & Development Testing
+
+- `popup.html` / `popup.css` / `popup.js`: popup markup, styles, and interaction logic.
+- `i18n.mjs`: Chinese, Japanese, and English UI messages and language resolution.
+- `popup-core.mjs`: pure logic tested independently (resolution parsing, state/config validation, window sizing, and capture flow).
+- `config.json`: preset resolutions and defaults; `test/` holds the Node built-in test suite.
+
+No npm dependencies are required; run the logic tests with Node's built-in test runner:
+
+```sh
+node --test test/*.test.mjs
+```
+
+`npm test` is also available as a shortcut (`package.json` only defines that script).
 
 ### Privacy
 

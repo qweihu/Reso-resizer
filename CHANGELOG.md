@@ -11,6 +11,8 @@ All notable changes to Reso-resizer are documented here.
 - Polished the popup UI: unified vertical spacing rhythm, empty-state bottom padding, and 44px button heights; shortened localized labels/loading text to prevent wrapping; added explicit line heights and clearer disabled/loading feedback.
 - Added a privacy policy, Chrome Web Store listing documentation, and regenerated 1280 × 800 store screenshots for Chinese, English, and Japanese.
 - Changed the project license from MIT to proprietary / all rights reserved.
+- Refactored the popup without changing behavior or visuals: moved the three-language strings into `i18n.mjs`, switched static text updates to `data-i18n`, consolidated shared defaults and button/mode/error helpers, and replaced hardcoded CSS colors/transitions with tokens and explicit properties.
+- Added Node built-in logic tests in `test/` (`node --test test/*.test.mjs`), cleaned up legacy `.gitignore` rules, and updated the documented file structure and packaging file list.
 - Rebuilt the release package for v1.0.6.
 
 ### 中文
@@ -20,6 +22,8 @@ All notable changes to Reso-resizer are documented here.
 - 优化 popup UI：统一纵向间距节奏、空状态底部留白与 44px 按钮高度；缩短三语自定义标签与加载文案避免换行；补充显式行高并改进禁用/加载视觉反馈。
 - 新增隐私政策、Chrome Web Store 上架文档，并重新生成中文、英文、日文 1280 × 800 商店截图。
 - 将项目许可从 MIT 改为专有 / 保留所有权利。
+- 清理并重构弹窗代码（不改变功能与视觉）：三语文案拆分到 `i18n.mjs`，静态文案改用 `data-i18n` 更新，合并共享默认值与按钮/模式/错误处理辅助函数，CSS 硬编码颜色与过渡改为语义 token 和明确属性。
+- 新增 `test/` 下的 Node 内置逻辑测试（`node --test test/*.test.mjs`），清理 `.gitignore` 遗留规则，并同步文档中的文件结构与打包清单。
 - 重新打包 v1.0.6 Release 压缩包。
 
 ### 日本語
@@ -29,6 +33,8 @@ All notable changes to Reso-resizer are documented here.
 - ポップアップ UI を改善：縦方向の余白リズム、空状態の下部余白、ボタン高さ（44px）を統一し、3 言語のカスタムラベルと読み込み中の文言を短縮して折り返しを防止、明示的な行高と無効・読み込み状態のフィードバックを追加しました。
 - プライバシーポリシーと Chrome Web Store 掲載用ドキュメントを追加し、中国語・英語・日本語の 1280 × 800 ストア用スクリーンショットを再生成しました。
 - プロジェクトのライセンスを MIT からプロプライエタリ（All Rights Reserved）に変更しました。
+- 機能と見た目を変えずにポップアップを整理：3 言語の文言を `i18n.mjs` に分離し、静的テキスト更新を `data-i18n` に統一、共有デフォルト値とボタン／モード／エラー処理のヘルパーを統合、CSS のハードコード色とトランジションをトークンと明示的なプロパティに置き換えました。
+- `test/` に Node 標準のロジックテストを追加（`node --test test/*.test.mjs`）し、`.gitignore` の旧ルールを整理、ドキュメントのファイル構成とパッケージ一覧を更新しました。
 - v1.0.6 のリリースパッケージを再作成しました。
 
 ## [1.0.5] - 2026-08-01

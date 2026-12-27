@@ -24,7 +24,7 @@
 
 ### 商店截图生成方式（真实性说明）
 
-三张 1280 × 800 截图（`screenshot/en-main.png`、`zh-main.png`、`ja-main.png`）中的右侧弹窗画面，全部来自**修复后的最终 UI** 在真实 Chrome 159 扩展环境（加载未打包扩展，真实 `popup.html` / `popup.css` / `popup.js` / `popup-core.mjs` / `config.json`，280px 宽度、DPR 2x）中的实际渲染结果，再按 1.5 倍等比缩放放入 1280 × 800 品牌画布；左侧品牌文案与截图语言一致。没有使用旧版有间距问题的弹窗截图，没有绘制不存在的控件或功能，画布仅使用系统字体与内联 SVG/内嵌图标/弹窗截图，无外部资源。
+三张 1280 × 800 截图（`screenshot/en-main.png`、`zh-main.png`、`ja-main.png`）中的右侧弹窗画面，全部来自**修复后的最终 UI** 在真实 Chrome 159 扩展环境（加载未打包扩展，真实 `popup.html` / `popup.css` / `popup.js` / `popup-core.mjs` / `i18n.mjs` / `config.json`，280px 宽度、DPR 2x）中的实际渲染结果，再按 1.5 倍等比缩放放入 1280 × 800 品牌画布；左侧品牌文案与截图语言一致。没有使用旧版有间距问题的弹窗截图，没有绘制不存在的控件或功能，画布仅使用系统字体与内联 SVG/内嵌图标/弹窗截图，无外部资源。
 
 ## 2. 商店 Listing 文案
 
@@ -167,13 +167,13 @@ Reso-resizer has a single purpose: resize the Chrome browser window to exact use
 cd /Users/keita/Coding/Reso-resizer
 rm -f release/reso-resizer-v1.0.6.zip
 zip -r -X release/reso-resizer-v1.0.6.zip \
-  manifest.json popup.html popup.css popup.js popup-core.mjs config.json \
+  manifest.json popup.html popup.css popup.js i18n.mjs popup-core.mjs config.json \
   icons/icon16.png icons/icon32.png icons/icon48.png icons/icon128.png \
   LICENSE README.md README.ja.md CHANGELOG.md PRIVACY.md
 unzip -l release/reso-resizer-v1.0.6.zip
 ```
 
-要求：`manifest.json` 位于 zip 根目录；不包含 `.DS_Store`、`__MACOSX`、`screenshot/`、`docs/`、`store/`、`release/`；`manifest.json` 的 `version` 为 `1.0.6`，description 107 字符 ≤132。
+要求：`manifest.json` 位于 zip 根目录；不包含 `.DS_Store`、`__MACOSX`、`screenshot/`、`docs/`、`store/`、`release/`、`test/` 或仅用于开发测试的 `package.json`；`manifest.json` 的 `version` 为 `1.0.6`，description 107 字符 ≤132。
 
 ### 5.2 上传到 Chrome Web Store
 
@@ -220,7 +220,10 @@ unzip -l release/reso-resizer-v1.0.6.zip
 
 ```sh
 cd /Users/keita/Coding/Reso-resizer
+node --test test/*.test.mjs
+node --check popup.js && node --check popup-core.mjs && node --check i18n.mjs
 python3 -m json.tool manifest.json >/dev/null
+python3 -m json.tool config.json >/dev/null
 python3 -c "import json; m=json.load(open('manifest.json')); print(len(m['description']), m['version'], len(m['description'])<=132)"
 file screenshot/*.png icons/icon128.png
 unzip -l release/reso-resizer-v1.0.6.zip
