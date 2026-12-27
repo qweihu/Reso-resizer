@@ -68,9 +68,9 @@ Reso-resizer 仅在本地保存设置，不会上传或共享任何数据。详�
 
 `screenshot/` 目录提供三张 1280 × 800 的 Chrome Web Store 截图：`zh-main.png`、`en-main.png`、`ja-main.png`。
 
-### 开源协议
+### 许可协议
 
-MIT License，详见 [`LICENSE`](./LICENSE)。
+保留所有权利（All Rights Reserved）。未经版权持有人事先书面许可，不得使用、复制、修改、发布、分发或销售本软件。详见 [`LICENSE`](./LICENSE)。
 
 ---
 
@@ -142,4 +142,4 @@ Reso-resizer stores settings locally and never uploads or shares data. See [`PRI
 
 ### License
 
-MIT License; see [`LICENSE`](./LICENSE).
+All rights reserved. No use, copying, modification, distribution, or sale is permitted without prior written permission from the copyright holder. See [`LICENSE`](./LICENSE).

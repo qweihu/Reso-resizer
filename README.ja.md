@@ -74,8 +74,8 @@ Viewport モードをデフォルトでオン：defaultViewportOnly を true に
 🔒 プライバシー
 Reso-resizer は設定をローカルに保存するだけで、データをアップロードしたり共有したりしません。詳細は [`PRIVACY.md`](./PRIVACY.md) をご覧ください。
 
-📄 オープンソースライセンス
-MIT License - 自由に使用し、貢献を歓迎します！詳細は [`LICENSE`](./LICENSE) を参照してください。
+📄 ライセンス
+All Rights Reserved（無断使用・複製・改変・配布・販売を禁止）。詳細は [`LICENSE`](./LICENSE) を参照してください。
 
 ---
 
